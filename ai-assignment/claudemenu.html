@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Saltmarsh Kitchen</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+  /* Layout: one narrow centered column; a four-tab bar with a sliding underline sits above a dot-leader price list. */
+  :root {
+    --bg: #f2f5f4;
+    --surface: #ffffff;
+    --fg: #14211f;
+    --muted: #55655f;
+    --line: #cfd9d5;
+    --accent: #0c6a5b;
+    --accent-soft: #dcefea;
+    --font-display: "Space Grotesk", "Helvetica Neue", Arial, sans-serif;
+    --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0e1917;
+      --surface: #14231f;
+      --fg: #e5eeeb;
+      --muted: #9db1aa;
+      --line: #2a3d38;
+      --accent: #5cc4af;
+      --accent-soft: #17332d;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #0e1917;
+    --surface: #14231f;
+    --fg: #e5eeeb;
+    --muted: #9db1aa;
+    --line: #2a3d38;
+    --accent: #5cc4af;
+    --accent-soft: #17332d;
+    color-scheme: dark;
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.5;
+    padding-block: 40px 56px;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+  }
+  .wrap { max-width: 720px; margin-inline: auto; }
+
+  header { display: flex; flex-direction: column; gap: 6px; margin-bottom: 28px; }
+  .kicker {
+    font-size: 12px; font-weight: 600; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--accent);
+  }
+  h1 {
+    font-family: var(--font-display); font-weight: 700;
+    font-size: clamp(32px, 7vw, 44px); line-height: 1.05; margin: 0;
+    letter-spacing: -0.02em; text-wrap: balance;
+  }
+  .sub { color: var(--muted); margin: 0; font-size: 15px; }
+
+  .tabs {
+    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+    border-bottom: 1px solid var(--line); position: relative;
+    overflow-x: auto;
+  }
+  .tab {
+    appearance: none; background: none; border: 0; cursor: pointer;
+    font-family: var(--font-display); font-weight: 600; font-size: 15px;
+    color: var(--muted); padding: 14px 4px; text-align: center;
+    border-bottom: 3px solid transparent; margin-bottom: -1px;
+    transition: color 0.15s, border-color 0.15s;
+  }
+  .tab:hover { color: var(--fg); }
+  .tab[aria-selected="true"] { color: var(--accent); border-bottom-color: var(--accent); }
+  .tab:focus-visible { outline: 2px solid var(--accent); outline-offset: -3px; border-radius: 4px; }
+
+  .panel { padding-top: 28px; animation: rise 0.22s ease-out; }
+  @keyframes rise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) { .panel { animation: none; } .tab { transition: none; } }
+
+  .panel-intro { color: var(--muted); font-size: 14px; margin: 0 0 22px; }
+  h2 {
+    font-family: var(--font-display); font-size: 13px; font-weight: 600;
+    letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent);
+    margin: 30px 0 14px;
+  }
+  .panel > h2:first-of-type { margin-top: 0; }
+
+  ul.items { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 22px; }
+  .item { display: grid; grid-template-columns: auto 1fr auto; column-gap: 10px; align-items: baseline; }
+  .name { font-family: var(--font-display); font-weight: 600; font-size: 18px; line-height: 1.3; }
+  .leader { border-bottom: 2px dotted var(--line); transform: translateY(-4px); min-width: 12px; }
+  .price { font-variant-numeric: tabular-nums; font-weight: 600; white-space: nowrap; }
+  .desc { grid-column: 1 / -1; color: var(--muted); font-size: 14.5px; margin-top: 2px; max-width: 56ch; }
+  .tag {
+    display: inline-block; font-family: var(--font-body); font-size: 10.5px; font-weight: 600;
+    letter-spacing: 0.06em; color: var(--accent); background: var(--accent-soft);
+    border-radius: 4px; padding: 1px 6px; margin-left: 6px; vertical-align: 2px;
+  }
+
+  footer {
+    margin-top: 44px; padding-top: 18px; border-top: 1px solid var(--line);
+    color: var(--muted); font-size: 13px; display: flex; flex-direction: column; gap: 6px;
+  }
+  footer p { margin: 0; }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header>
+    <span class="kicker">Dinner · Tuesday to Sunday, 5–10 pm</span>
+    <h1>Saltmarsh Kitchen</h1>
+    <p class="sub">Wood fire, local fish, and whatever the farm stand had this morning.</p>
+  </header>
+
+  <div class="tabs" role="tablist" aria-label="Menu sections">
+    <button class="tab" role="tab" id="tab-starters" aria-controls="panel-starters" aria-selected="true">Starters</button>
+    <button class="tab" role="tab" id="tab-mains" aria-controls="panel-mains" aria-selected="false" tabindex="-1">Mains</button>
+    <button class="tab" role="tab" id="tab-desserts" aria-controls="panel-desserts" aria-selected="false" tabindex="-1">Desserts</button>
+    <button class="tab" role="tab" id="tab-drinks" aria-controls="panel-drinks" aria-selected="false" tabindex="-1">Drinks</button>
+  </div>
+
+  <section class="panel" role="tabpanel" id="panel-starters" aria-labelledby="tab-starters" tabindex="0">
+    <p class="panel-intro">Built for sharing. Most arrive in the middle of the table.</p>
+    <ul class="items">
+      <li class="item"><span class="name">Charred Leeks<span class="tag">VG</span><span class="tag">GF</span></span><span class="leader"></span><span class="price">12</span><span class="desc">Romesco, toasted hazelnuts, parsley oil.</span></li>
+      <li class="item"><span class="name">Fluke Crudo<span class="tag">GF</span></span><span class="leader"></span><span class="price">16</span><span class="desc">Yuzu, shaved radish, chili oil, flaky salt.</span></li>
+      <li class="item"><span class="name">Smoked Bluefish Pâté</span><span class="leader"></span><span class="price">13</span><span class="desc">Pickled red onion, dill, grilled rye.</span></li>
+      <li class="item"><span class="name">Burrata<span class="tag">V</span></span><span class="leader"></span><span class="price">15</span><span class="desc">Roasted grapes, thyme honey, focaccia.</span></li>
+      <li class="item"><span class="name">New England Clam Chowder</span><span class="leader"></span><span class="price">9 / 13</span><span class="desc">Cup or bowl. Salt pork, potato, oyster crackers.</span></li>
+    </ul>
+  </section>
+
+  <section class="panel" role="tabpanel" id="panel-mains" aria-labelledby="tab-mains" tabindex="0" hidden>
+    <p class="panel-intro">From the wood-fired grill and the pasta station.</p>
+    <ul class="items">
+      <li class="item"><span class="name">Pan-Roasted Cod<span class="tag">GF</span></span><span class="leader"></span><span class="price">32</span><span class="desc">White beans, braised fennel, salsa verde.</span></li>
+      <li class="item"><span class="name">Hanger Steak<span class="tag">GF</span></span><span class="leader"></span><span class="price">36</span><span class="desc">Wood-grilled, bordelaise, hand-cut fries.</span></li>
+      <li class="item"><span class="name">Mushroom Cassoulet<span class="tag">VG</span></span><span class="leader"></span><span class="price">26</span><span class="desc">Cremini, white beans, thyme, crisp breadcrumbs.</span></li>
+      <li class="item"><span class="name">Lobster Roll</span><span class="leader"></span><span class="price">MP</span><span class="desc">Warm with brown butter or chilled with mayo. Toasted split-top bun, fries.</span></li>
+      <li class="item"><span class="name">Rigatoni</span><span class="leader"></span><span class="price">24</span><span class="desc">Fennel sausage, broccoli rabe, chili, pecorino.</span></li>
+    </ul>
+  </section>
+
+  <section class="panel" role="tabpanel" id="panel-desserts" aria-labelledby="tab-desserts" tabindex="0" hidden>
+    <p class="panel-intro">Made in house each afternoon.</p>
+    <ul class="items">
+      <li class="item"><span class="name">Butterscotch Pot de Crème<span class="tag">V</span><span class="tag">GF</span></span><span class="leader"></span><span class="price">10</span><span class="desc">Brown sugar, cream, whipped crème fraîche.</span></li>
+      <li class="item"><span class="name">Apple Cider Doughnuts<span class="tag">V</span></span><span class="leader"></span><span class="price">11</span><span class="desc">Served warm with caramel for dipping. Autumn only.</span></li>
+      <li class="item"><span class="name">Dark Chocolate Tart<span class="tag">V</span></span><span class="leader"></span><span class="price">12</span><span class="desc">Olive oil, sea salt, shortbread crust.</span></li>
+      <li class="item"><span class="name">Affogato<span class="tag">V</span><span class="tag">GF</span></span><span class="leader"></span><span class="price">9</span><span class="desc">Vanilla gelato, double espresso. Add amaro for 5.</span></li>
+    </ul>
+  </section>
+
+  <section class="panel" role="tabpanel" id="panel-drinks" aria-labelledby="tab-drinks" tabindex="0" hidden>
+    <h2>Cocktails</h2>
+    <ul class="items">
+      <li class="item"><span class="name">Smoke &amp; Cider</span><span class="leader"></span><span class="price">14</span><span class="desc">Rye, hot spiced cider, smoked cinnamon.</span></li>
+      <li class="item"><span class="name">Harbor Gimlet</span><span class="leader"></span><span class="price">14</span><span class="desc">Gin, lime, celery, a touch of sea salt.</span></li>
+      <li class="item"><span class="name">Cranberry Spritz</span><span class="leader"></span><span class="price">13</span><span class="desc">Aperitivo, cranberry, sparkling wine, orange.</span></li>
+    </ul>
+    <h2>Zero proof</h2>
+    <ul class="items">
+      <li class="item"><span class="name">Spiced Pear Soda</span><span class="leader"></span><span class="price">7</span><span class="desc">Pear shrub, ginger, soda water.</span></li>
+      <li class="item"><span class="name">Fresh Lemonade</span><span class="leader"></span><span class="price">5</span><span class="desc">Refills are free.</span></li>
+    </ul>
+    <h2>Coffee &amp; tea</h2>
+    <ul class="items">
+      <li class="item"><span class="name">Espresso or Americano</span><span class="leader"></span><span class="price">4</span></li>
+      <li class="item"><span class="name">Loose-Leaf Tea</span><span class="leader"></span><span class="price">5</span><span class="desc">Ask for today's pots: black, jasmine, or mint.</span></li>
+    </ul>
+  </section>
+
+  <footer>
+    <p><strong>V</strong> vegetarian &nbsp;·&nbsp; <strong>VG</strong> vegan &nbsp;·&nbsp; <strong>GF</strong> made without gluten ingredients. MP means market price.</p>
+    <p>Tell your server about any allergies before ordering. Prices are in US dollars, before tax and gratuity.</p>
+  </footer>
+</div>
+
+<script>
+  (function () {
+    var tabs = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
+    var panels = Array.prototype.slice.call(document.querySelectorAll('[role="tabpanel"]'));
+    var names = tabs.map(function (t) { return t.id.replace('tab-', ''); });
+
+    function show(name, moveFocus) {
+      if (names.indexOf(name) === -1) name = names[0];
+      tabs.forEach(function (t) {
+        var on = t.id === 'tab-' + name;
+        t.setAttribute('aria-selected', on ? 'true' : 'false');
+        t.tabIndex = on ? 0 : -1;
+        if (on && moveFocus) t.focus();
+      });
+      panels.forEach(function (p) { p.hidden = p.id !== 'panel-' + name; });
+    }
+
+    function go(name, moveFocus) {
+      var current = (location.hash || '').replace('#', '');
+      if (current === name) { show(name, moveFocus); }
+      else { location.hash = name; if (moveFocus) show(name, true); }
+    }
+
+    tabs.forEach(function (t, i) {
+      t.addEventListener('click', function () { go(names[i], false); });
+      t.addEventListener('keydown', function (e) {
+        var next = null;
+        if (e.key === 'ArrowRight') next = (i + 1) % tabs.length;
+        else if (e.key === 'ArrowLeft') next = (i - 1 + tabs.length) % tabs.length;
+        else if (e.key === 'Home') next = 0;
+        else if (e.key === 'End') next = tabs.length - 1;
+        if (next !== null) { e.preventDefault(); go(names[next], true); }
+      });
+    });
+
+    window.addEventListener('hashchange', function () {
+      show((location.hash || '').replace('#', ''), false);
+    });
+    show((location.hash || '').replace('#', ''), false);
+  })();
+</script>
+</body>
+</html>

@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>First Steps: A Fan Guide for Your First Time in Chapter 1</title>
+  <meta name="description" content="An unofficial, spoiler-free fan guide with general tips for players starting GTA VI's first chapter.">
+  <style>
+    :root {
+      --bg: #08080e;
+      --bg-soft: #12121c;
+      --panel: #171724;
+      --border: #2c2c42;
+      --text: #ececf4;
+      --muted: #b6b6c8;
+      --accent: #ff4d94;
+      --accent-2: #ffb347;
+      --on-accent: #10010a;
+      --radius: 14px;
+      --max: 68rem;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 1.0625rem;
+      line-height: 1.7;
+      color: var(--text);
+      background:
+        radial-gradient(60rem 30rem at 85% -10%, rgba(255, 77, 148, 0.20), transparent 60%),
+        radial-gradient(50rem 28rem at -10% 10%, rgba(255, 179, 71, 0.12), transparent 60%),
+        var(--bg);
+      background-attachment: fixed;
+    }
+
+    .wrap {
+      width: min(100% - 2.5rem, var(--max));
+      margin-inline: auto;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -999px;
+      top: 0;
+      background: var(--accent);
+      color: var(--on-accent);
+      padding: 0.75rem 1rem;
+      font-weight: 700;
+      z-index: 10;
+    }
+    .skip-link:focus { left: 0; }
+
+    a { color: var(--accent-2); text-underline-offset: 3px; }
+    a:hover { color: #ffd08a; }
+    a:focus-visible, summary:focus-visible {
+      outline: 3px solid var(--accent-2);
+      outline-offset: 3px;
+      border-radius: 4px;
+    }
+
+    /* Header / hero */
+    .site-header {
+      padding: 1.25rem 0 0;
+    }
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem 1.5rem;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .brand {
+      font-weight: 800;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    .brand span { color: var(--accent); }
+
+    nav ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.25rem 1.25rem;
+    }
+    nav a {
+      color: var(--text);
+      text-decoration: none;
+      font-size: 0.95rem;
+      padding: 0.35rem 0;
+      border-bottom: 2px solid transparent;
+    }
+    nav a:hover { border-bottom-color: var(--accent); color: var(--text); }
+
+    .hero {
+      padding: clamp(3rem, 9vw, 7rem) 0 clamp(2.5rem, 6vw, 4.5rem);
+    }
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--accent);
+      border: 1px solid var(--accent);
+      padding: 0.3rem 0.8rem;
+      border-radius: 999px;
+      margin: 0 0 1.25rem;
+    }
+    h1 {
+      font-size: clamp(2.25rem, 7vw, 4.5rem);
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      margin: 0 0 1.25rem;
+      font-weight: 900;
+      text-wrap: balance;
+    }
+    h1 em {
+      font-style: normal;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .lede {
+      font-size: clamp(1.1rem, 2.4vw, 1.35rem);
+      color: var(--muted);
+      max-width: 44rem;
+      margin: 0 0 2rem;
+    }
+    .button {
+      display: inline-block;
+      background: var(--accent);
+      color: var(--on-accent);
+      font-weight: 800;
+      text-decoration: none;
+      padding: 0.85rem 1.5rem;
+      border-radius: 999px;
+      box-shadow: 0 0 28px rgba(255, 77, 148, 0.35);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .button:hover {
+      color: var(--on-accent);
+      background: #ff6fa8;
+      transform: translateY(-2px);
+      box-shadow: 0 0 36px rgba(255, 77, 148, 0.5);
+    }
+
+    /* Sections */
+    main section { padding: clamp(2rem, 5vw, 3.5rem) 0; }
+
+    h2 {
+      font-size: clamp(1.6rem, 4vw, 2.3rem);
+      line-height: 1.15;
+      margin: 0 0 0.5rem;
+      letter-spacing: -0.01em;
+    }
+    h2::before {
+      content: "";
+      display: block;
+      width: 3.5rem;
+      height: 4px;
+      background: var(--accent);
+      border-radius: 4px;
+      margin-bottom: 0.9rem;
+    }
+    .section-intro {
+      color: var(--muted);
+      max-width: 42rem;
+      margin: 0 0 2rem;
+    }
+
+    /* Recommendation cards */
+    .rec-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(16.5rem, 1fr));
+      gap: 1rem;
+      counter-reset: rec;
+    }
+    .rec-list li {
+      counter-increment: rec;
+      background: linear-gradient(180deg, var(--panel), var(--bg-soft));
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem 1.25rem 1.35rem;
+      position: relative;
+    }
+    .rec-list li::before {
+      content: counter(rec, decimal-leading-zero);
+      display: block;
+      font-weight: 900;
+      font-size: 1.6rem;
+      color: var(--accent);
+      margin-bottom: 0.25rem;
+      letter-spacing: 0.04em;
+    }
+    .rec-list strong { display: block; font-size: 1.1rem; margin-bottom: 0.25rem; }
+    .rec-list span { color: var(--muted); font-size: 0.98rem; line-height: 1.55; display: block; }
+
+    /* Controls tips */
+    .tips-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+      gap: 1rem;
+    }
+    .tip {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 1.25rem 1.4rem;
+    }
+    .tip h3 {
+      margin: 0 0 0.5rem;
+      font-size: 1.1rem;
+      color: var(--accent-2);
+    }
+    .tip p { margin: 0; color: var(--text); }
+
+    /* Why it helps */
+    .prose {
+      max-width: 44rem;
+    }
+    .prose h3 {
+      margin: 2rem 0 0.35rem;
+      font-size: 1.25rem;
+    }
+    .prose p { margin: 0 0 1rem; color: var(--muted); }
+    .prose h3 + p { margin-top: 0; }
+
+    /* Note */
+    .note {
+      background:
+        linear-gradient(135deg, rgba(255, 77, 148, 0.14), rgba(255, 179, 71, 0.08)),
+        var(--panel);
+      border: 1px solid var(--accent);
+      border-radius: var(--radius);
+      padding: clamp(1.5rem, 4vw, 2.25rem);
+      max-width: 48rem;
+    }
+    .note h2 { font-size: clamp(1.4rem, 3.5vw, 1.8rem); }
+    .note p { margin: 0 0 0.75rem; }
+    .note p:last-child { margin-bottom: 0; }
+
+    /* Footer */
+    .site-footer {
+      margin-top: 2rem;
+      border-top: 1px solid var(--border);
+      padding: 2rem 0 3rem;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+    .site-footer p { margin: 0 0 0.6rem; max-width: 46rem; }
+    .site-footer strong { color: var(--text); }
+
+    @media (max-width: 36rem) {
+      body { font-size: 1rem; }
+      .topbar { flex-direction: column; align-items: flex-start; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .button { transition: none; }
+      .button:hover { transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <div class="topbar">
+        <div class="brand">Unofficial <span>Fan Guide</span></div>
+        <nav aria-label="Page sections">
+          <ul>
+            <li><a href="#recommendations">Recommendations</a></li>
+            <li><a href="#controls">Controls</a></li>
+            <li><a href="#why">Why it helps</a></li>
+            <li><a href="#your-way">Your way</a></li>
+          </ul>
+        </nav>
+      </div>
+
+      <div class="hero">
+        <p class="eyebrow">Spoiler-free &middot; Chapter 1</p>
+        <h1>Your First Time in <em>Chapter 1</em></h1>
+        <p class="lede">
+          Stepping into GTA&nbsp;VI's opening chapter for the first time? This short, spoiler-free fan guide
+          offers a few general, practical ideas to help your first hours feel smooth, confident and fun.
+        </p>
+        <a class="button" href="#recommendations">Get started</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="wrap">
+
+      <section id="recommendations" aria-labelledby="rec-title">
+        <h2 id="rec-title">Practical recommendations for starting out</h2>
+        <p class="section-intro">
+          None of these are rules. They are simple habits that tend to make a new game's opening stretch
+          more enjoyable.
+        </p>
+        <ol class="rec-list">
+          <li>
+            <strong>Check the controls menu first</strong>
+            <span>Take a minute to see how the game maps its actions to your controller or keyboard before you begin.</span>
+          </li>
+          <li>
+            <strong>Adjust your settings early</strong>
+            <span>Camera sensitivity, subtitles, audio levels and display options are easiest to fix before you are mid-mission.</span>
+          </li>
+          <li>
+            <strong>Read every on-screen prompt</strong>
+            <span>Early prompts and mission text are there to help. A quick read now saves confusion later.</span>
+          </li>
+          <li>
+            <strong>Practise somewhere low-pressure</strong>
+            <span>When the game gives you quiet moments, use them to get comfortable with movement, aiming and driving.</span>
+          </li>
+          <li>
+            <strong>Explore at a comfortable pace</strong>
+            <span>Wander, look around and enjoy the world. Nothing says you must hurry through the opening.</span>
+          </li>
+          <li>
+            <strong>Save and take breaks</strong>
+            <span>Pause when you need to. A rested player usually plays better than a tired one.</span>
+          </li>
+        </ol>
+      </section>
+
+      <section id="controls" aria-labelledby="controls-title">
+        <h2 id="controls-title">Basic controls to know</h2>
+        <p class="section-intro">
+          Exact buttons vary by platform and settings, so use the in-game controls screen as your source of truth.
+          These are the general areas worth getting comfortable with.
+        </p>
+        <div class="tips-grid">
+          <article class="tip">
+            <h3>Movement and camera</h3>
+            <p>
+              Spend a few moments moving around and adjusting the camera until it feels natural.
+              If it feels too fast or too slow, change the sensitivity in the settings.
+            </p>
+          </article>
+          <article class="tip">
+            <h3>Prompts and menus</h3>
+            <p>
+              Learn how to open the pause menu, check your current objective and look at the map or
+              mission information. Knowing where to find these makes it easy to get your bearings again after a break.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section id="why" aria-labelledby="why-title">
+        <h2 id="why-title">Why these suggestions help</h2>
+        <div class="prose">
+          <h3>Learning the controls pays off quickly</h3>
+          <p>
+            Early missions often ask you to use several actions in a row. If the controls already feel familiar,
+            you can focus on what is happening on screen rather than hunting for the right button.
+            A few minutes of practice at the start usually means far less frustration later.
+          </p>
+
+          <h3>A comfortable pace keeps it fun</h3>
+          <p>
+            Open-world games reward curiosity. Taking your time lets you notice details, build confidence
+            and settle into the game's rhythm. When you are not rushing, mistakes feel less costly,
+            and discoveries feel more rewarding.
+          </p>
+
+          <h3>Mission instructions are there for a reason</h3>
+          <p>
+            Objectives, hints and prompts tell you what the game expects at that moment. Paying attention to them
+            helps you avoid missing a step or wondering why something is not working. If you are ever unsure,
+            re-check your current objective in the menu.
+          </p>
+        </div>
+      </section>
+
+      <section id="your-way" aria-labelledby="note-title">
+        <div class="note">
+          <h2 id="note-title">Play it your way</h2>
+          <p>
+            There is no single right way to enjoy a game like this. Some players like to be careful and methodical,
+            others prefer to experiment and see what happens. Choose the play style that suits you.
+          </p>
+          <p>
+            Whichever you pick, we would gently advise against rushing. The opening hours set the foundation
+            for everything that follows, and they are best enjoyed rather than raced through.
+          </p>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>
+        <strong>Unofficial fan page.</strong> This site is not official and is not affiliated with, endorsed by,
+        or sponsored by Rockstar Games or Take-Two Interactive.
+      </p>
+      <p>
+        All game names and trademarks belong to their respective owners. The advice here is general,
+        spoiler-free and based on common good habits for new players, not on specific game content.
+      </p>
+    </div>
+  </footer>
+</body>
+</html>
