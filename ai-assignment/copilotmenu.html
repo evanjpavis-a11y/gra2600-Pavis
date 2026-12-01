@@ -1,0 +1,101 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>4 Tab Menu</title>
+
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: Arial, sans-serif;
+    }
+
+    body {
+        background: #f4f4f4;
+    }
+
+    .tabs {
+        display: flex;
+        background: #333;
+    }
+
+    .tab-button {
+        flex: 1;
+        padding: 15px;
+        border: none;
+        background: #333;
+        color: white;
+        cursor: pointer;
+        font-size: 16px;
+        transition: 0.3s;
+    }
+
+    .tab-button:hover {
+        background: #555;
+    }
+
+    .tab-button.active {
+        background: #0078d7;
+    }
+
+    .tab-content {
+        display: none;
+        padding: 30px;
+        background: white;
+        min-height: 300px;
+    }
+
+    .tab-content.active {
+        display: block;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="tabs">
+    <button class="tab-button active" onclick="openTab(event, 'home')">Home</button>
+    <button class="tab-button" onclick="openTab(event, 'services')">Services</button>
+    <button class="tab-button" onclick="openTab(event, 'about')">About</button>
+    <button class="tab-button" onclick="openTab(event, 'contact')">Contact</button>
+</div>
+
+<div id="home" class="tab-content active">
+    <h2>Home</h2>
+    <p>Welcome to the home page.</p>
+</div>
+
+<div id="services" class="tab-content">
+    <h2>Services</h2>
+    <p>Information about our services.</p>
+</div>
+
+<div id="about" class="tab-content">
+    <h2>About</h2>
+    <p>Learn more about us.</p>
+</div>
+
+<div id="contact" class="tab-content">
+    <h2>Contact</h2>
+    <p>Get in touch with us.</p>
+</div>
+
+<script>
+function openTab(evt, tabId) {
+    const contents = document.querySelectorAll(".tab-content");
+    const buttons = document.querySelectorAll(".tab-button");
+
+    contents.forEach(content => content.classList.remove("active"));
+    buttons.forEach(button => button.classList.remove("active"));
+
+    document.getElementById(tabId).classList.add("active");
+    evt.currentTarget.classList.add("active");
+}
+</script>
+
+</body>
+</html>

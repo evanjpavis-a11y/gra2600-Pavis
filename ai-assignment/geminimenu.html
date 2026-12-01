@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Four-Tab Web Page Menu</title>
+  <style>
+    :root {
+      --bg-page: #f4f6fb;
+      --bg-surface: #ffffff;
+      --bg-muted: #eef2f8;
+      --text-primary: #111827;
+      --text-secondary: #4b5563;
+      --text-muted: #6b7280;
+      --accent: #4f46e5;
+      --accent-hover: #4338ca;
+      --accent-soft: rgba(79, 70, 229, 0.1);
+      --border: #e5e7eb;
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.05);
+      --shadow-lg: 0 20px 45px rgba(15, 23, 42, 0.08);
+      --radius-xl: 20px;
+      --radius-lg: 14px;
+      --radius-md: 10px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background: radial-gradient(circle at top right, #e0e7ff 0%, var(--bg-page) 45%);
+      color: var(--text-primary);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+      line-height: 1.6;
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 880px;
+      background: var(--bg-surface);
+      border: 1px solid rgba(229, 231, 235, 0.8);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+    }
+
+    /* Header & Tab Navigation */
+    .menu-header {
+      padding: 28px 32px 20px;
+      border-bottom: 1px solid var(--border);
+      background: linear-gradient(180deg, #ffffff 0%, #fafbff 100%);
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 20px;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 1.15rem;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-badge {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, var(--accent), #7c3aed);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 0.9rem;
+      font-weight: 800;
+    }
+
+    .kbd-hint {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      background: var(--bg-muted);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .tablist-wrapper {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      background: var(--bg-muted);
+      padding: 5px;
+      border-radius: var(--radius-lg);
+      gap: 4px;
+    }
+
+    .tab-indicator {
+      position: absolute;
+      top: 5px;
+      left: 5px;
+      height: calc(100% - 10px);
+      background: var(--bg-surface);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+                  width 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .tab-btn {
+      position: relative;
+      z-index: 2;
+      appearance: none;
+      border: none;
+      background: transparent;
+      padding: 11px 14px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      cursor: pointer;
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: color 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .tab-btn:hover {
+      color: var(--text-primary);
+    }
+
+    .tab-btn[aria-selected="true"] {
+      color: var(--accent);
+    }
+
+    .tab-btn:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .tab-icon {
+      width: 17px;
+      height: 17px;
+      stroke-width: 2;
+      flex-shrink: 0;
+    }
+
+    /* Tab Panels */
+    .panels-container {
+      padding: 32px;
+    }
+
+    .tab-panel {
+      animation: fadeSlideIn 0.28s ease forwards;
+    }
+
+    .tab-panel[hidden] {
+      display: none;
+    }
+
+    @keyframes fadeSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .panel-eyebrow {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .panel-title {
+      font-size: 1.65rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+    }
+
+    .panel-subtitle {
+      color: var(--text-secondary);
+      max-width: 60ch;
+      margin-bottom: 24px;
+    }
+
+    /* Overview Grid */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .stat-card {
+      padding: 18px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      background: #fafbff;
+    }
+
+    .stat-value {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .stat-label {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    /* Features Grid */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .feature-card {
+      padding: 20px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .feature-card:hover {
+      border-color: #c7d2fe;
+      transform: translateY(-2px);
+    }
+
+    .feature-card h3 {
+      font-size: 1.05rem;
+      margin-bottom: 6px;
+    }
+
+    .feature-card p {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+    }
+
+    /* Pricing Grid */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .price-card {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .price-card.featured {
+      border: 2px solid var(--accent);
+      background: #fafaff;
+    }
+
+    .price-amount {
+      font-size: 1.85rem;
+      font-weight: 800;
+      margin: 10px 0;
+    }
+
+    .price-amount span {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    .price-list {
+      list-style: none;
+      margin: 14px 0 20px;
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      display: grid;
+      gap: 8px;
+    }
+
+    /* Buttons & Form */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 18px;
+      border-radius: var(--radius-md);
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background 0.2s ease, transform 0.15s ease;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-outline {
+      background: #ffffff;
+      border-color: var(--border);
+      color: var(--text-primary);
+    }
+
+    .btn-outline:hover {
+      background: var(--bg-muted);
+    }
+
+    .contact-form {
+      display: grid;
+      gap: 14px;
+      max-width: 520px;
+    }
+
+    .form-group {
+      display: grid;
+      gap: 6px;
+    }
+
+    .form-group label {
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      font: inherit;
+      font-size: 0.95rem;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: #111827;
+      color: #ffffff;
+      padding: 12px 18px;
+      border-radius: var(--radius-md);
+      font-size: 0.9rem;
+      box-shadow: var(--shadow-lg);
+      opacity: 0;
+      transform: translateY(12px);
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Responsive Adjustments */
+    @media (max-width: 680px) {
+      .menu-header,
+      .panels-container {
+        padding: 20px;
+      }
+
+      .tablist-wrapper {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .tab-indicator {
+        display: none;
+      }
+
+      .tab-btn[aria-selected="true"] {
+        background: var(--bg-surface);
+        box-shadow: var(--shadow-sm);
+      }
+
+      .stats-grid,
+      .features-grid,
+      .pricing-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .kbd-hint {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="app-shell">
+    <header class="menu-header">
+      <div class="brand-row">
+        <div class="brand">
+          <span class="brand-badge">4T</span>
+          <span>NovaUI Workspace</span>
+        </div>
+        <span class="kbd-hint">Tip: Use ← / → arrow keys to switch tabs</span>
+      </div>
+
+      <!-- Accessible Four-Tab Menu -->
+      <div class="tablist-wrapper" role="tablist" aria-label="Main Page Sections">
+        <div class="tab-indicator" id="tabIndicator" aria-hidden="true"></div>
+
+        <button
+          class="tab-btn"
+          role="tab"
+          id="tab-overview"
+          aria-selected="true"
+          aria-controls="panel-overview"
+          tabindex="0"
+        >
+          <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+            <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+            <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+            <rect x="14" y="14" width="7" height="7" rx="1"></rect>
+            <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+          </svg>
+          Overview
+        </button>
+
+        <button
+          class="tab-btn"
+          role="tab"
+          id="tab-features"
+          aria-selected="false"
+          aria-controls="panel-features"
+          tabindex="-1"
+        >
+          <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+          </svg>
+          Features
+        </button>
+
+        <button
+          class="tab-btn"
+          role="tab"
+          id="tab-pricing"
+          aria-selected="false"
+          aria-controls="panel-pricing"
+          tabindex="-1"
+        >
+          <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+            <line x1="12" y1="1" x2="12" y2="23"></line>
+            <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+          </svg>
+          Pricing
+        </button>
+
+        <button
+          class="tab-btn"
+          role="tab"
+          id="tab-contact"
+          aria-selected="false"
+          aria-controls="panel-contact"
+          tabindex="-1"
+        >
+          <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+            <polyline points="22,6 12,13 2,6"></polyline>
+          </svg>
+          Contact
+        </button>
+      </div>
+    </header>
+
+    <section class="panels-container">
+      <!-- Panel 1: Overview -->
+      <div
+        class="tab-panel"
+        role="tabpanel"
+        id="panel-overview"
+        aria-labelledby="tab-overview"
+      >
+        <span class="panel-eyebrow">Welcome</span>
+        <h1 class="panel-title">Streamlined Four-Tab Navigation</h1>
+        <p class="panel-subtitle">
+          Organize dense web page sections into clean, instant-switching views without reloading the page or cluttering your layout.
+        </p>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-value">0 ms</div>
+            <div class="stat-label">Page reload latency</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value">100%</div>
+            <div class="stat-label">ARIA keyboard compliant</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value">4 Tabs</div>
+            <div class="stat-label">Modular content views</div>
+          </div>
+        </div>
+
+        <button class="btn btn-primary" data-jump-tab="tab-features">
+          Explore Features →
+        </button>
+      </div>
+
+      <!-- Panel 2: Features -->
+      <div
+        class="tab-panel"
+        role="tabpanel"
+        id="panel-features"
+        aria-labelledby="tab-features"
+        hidden
+      >
+        <span class="panel-eyebrow">Capabilities</span>
+        <h2 class="panel-title">Built for Speed & Accessibility</h2>
+        <p class="panel-subtitle">
+          Every tab panel follows WAI-ARIA authoring practices with smooth CSS transitions and zero external dependencies.
+        </p>
+
+        <div class="features-grid">
+          <div class="feature-card">
+            <h3>Sliding Pill Indicator</h3>
+            <p>Dynamically measures active tab dimensions and glides smoothly between selections on resize or click.</p>
+          </div>
+          <div class="feature-card">
+            <h3>Full Keyboard Support</h3>
+            <p>Supports ArrowLeft, ArrowRight, Home, and End keys for effortless navigation without a mouse.</p>
+          </div>
+          <div class="feature-card">
+            <h3>URL Hash Sync</h3>
+            <p>Updates the browser URL hash automatically so users can bookmark or share direct links to any tab.</p>
+          </div>
+          <div class="feature-card">
+            <h3>Responsive Mobile Grid</h3>
+            <p>Adapts cleanly from a four-column desktop bar into a balanced 2×2 grid on narrow mobile viewports.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Panel 3: Pricing -->
+      <div
+        class="tab-panel"
+        role="tabpanel"
+        id="panel-pricing"
+        aria-labelledby="tab-pricing"
+        hidden
+      >
+        <span class="panel-eyebrow">Plans</span>
+        <h2 class="panel-title">Simple, Transparent Pricing</h2>
+        <p class="panel-subtitle">
+          Start free and scale as your team grows. Upgrade, downgrade, or cancel anytime.
+        </p>
+
+        <div class="pricing-grid">
+          <div class="price-card">
+            <div>
+              <strong>Starter</strong>
+              <div class="price-amount">$0 <span>/ mo</span></div>
+              <ul class="price-list">
+                <li>✓ Up to 3 active projects</li>
+                <li>✓ Community support</li>
+                <li>✓ Basic analytics</li>
+              </ul>
+            </div>
+            <button class="btn btn-outline" data-toast="Starter plan selected!">Get Started</button>
+          </div>
+
+          <div class="price-card featured">
+            <div>
+              <strong>Pro</strong>
+              <div class="price-amount">$24 <span>/ mo</span></div>
+              <ul class="price-list">
+                <li>✓ Unlimited projects</li>
+                <li>✓ Priority email support</li>
+                <li>✓ Custom domains & SSL</li>
+              </ul>
+            </div>
+            <button class="btn btn-primary" data-toast="Pro trial started!">Start Free Trial</button>
+          </div>
+
+          <div class="price-card">
+            <div>
+              <strong>Enterprise</strong>
+              <div class="price-amount">$99 <span>/ mo</span></div>
+              <ul class="price-list">
+                <li>✓ Dedicated account manager</li>
+                <li>✓ SAML SSO & audit logs</li>
+                <li>✓ 99.99% uptime SLA</li>
+              </ul>
+            </div>
+            <button
+              class="btn btn-outline"
+              data-jump-tab="tab-contact"
+              data-prefill="Enterprise Plan Inquiry"
+            >
+              Contact Sales
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Panel 4: Contact -->
+      <div
+        class="tab-panel"
+        role="tabpanel"
+        id="panel-contact"
+        aria-labelledby="tab-contact"
+        hidden
+      >
+        <span class="panel-eyebrow">Get in Touch</span>
+        <h2 class="panel-title">Send Us a Message</h2>
+        <p class="panel-subtitle">
+          Have questions about custom integrations or enterprise plans? Drop a note below and we will reply within one business day.
+        </p>
+
+        <form class="contact-form" id="contactForm">
+          <div class="form-group">
+            <label for="nameInput">Full Name</label>
+            <input type="text" id="nameInput" placeholder="Jane Doe" required />
+          </div>
+          <div class="form-group">
+            <label for="subjectInput">Subject</label>
+            <input type="text" id="subjectInput" placeholder="How can we help?" required />
+          </div>
+          <div class="form-group">
+            <label for="messageInput">Message</label>
+            <textarea id="messageInput" rows="3" placeholder="Write your message here..." required></textarea>
+          </div>
+          <div>
+            <button type="submit" class="btn btn-primary">Send Message</button>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const tabs = Array.from(document.querySelectorAll('[role="tab"]'));
+    const panels = Array.from(document.querySelectorAll('[role="tabpanel"]'));
+    const indicator = document.getElementById('tabIndicator');
+    const toast = document.getElementById('toast');
+    let toastTimer;
+
+    function updateIndicator(activeTab) {
+      if (!activeTab || !indicator) return;
+      const parentRect = activeTab.parentElement.getBoundingClientRect();
+      const tabRect = activeTab.getBoundingClientRect();
+      const offsetLeft = tabRect.left - parentRect.left - 5;
+
+      indicator.style.width = `${tabRect.width}px`;
+      indicator.style.transform = `translateX(${offsetLeft}px)`;
+    }
+
+    function activateTab(targetTab, { focus = false, updateHash = true } = {}) {
+      tabs.forEach((tab) => {
+        const isSelected = tab === targetTab;
+        tab.setAttribute('aria-selected', String(isSelected));
+        tab.tabIndex = isSelected ? 0 : -1;
+      });
+
+      panels.forEach((panel) => {
+        const isMatch = panel.id === targetTab.getAttribute('aria-controls');
+        panel.hidden = !isMatch;
+      });
+
+      updateIndicator(targetTab);
+
+      if (focus) {
+        targetTab.focus();
+      }
+
+      if (updateHash) {
+        const slug = targetTab.id.replace('tab-', '');
+        history.replaceState(null, '', `#${slug}`);
+      }
+    }
+
+    function showToast(message) {
+      toast.textContent = message;
+      toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove('show'), 3000);
+    }
+
+    // Click & Keyboard events on tabs
+    tabs.forEach((tab, index) => {
+      tab.addEventListener('click', () => activateTab(tab));
+
+      tab.addEventListener('keydown', (e) => {
+        let nextIndex = null;
+        if (e.key === 'ArrowRight') nextIndex = (index + 1) % tabs.length;
+        if (e.key === 'ArrowLeft') nextIndex = (index - 1 + tabs.length) % tabs.length;
+        if (e.key === 'Home') nextIndex = 0;
+        if (e.key === 'End') nextIndex = tabs.length - 1;
+
+        if (nextIndex !== null) {
+          e.preventDefault();
+          activateTab(tabs[nextIndex], { focus: true });
+        }
+      });
+    });
+
+    // Cross-tab jump buttons
+    document.querySelectorAll('[data-jump-tab]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const targetTab = document.getElementById(btn.dataset.jumpTab);
+        if (targetTab) {
+          activateTab(targetTab, { focus: true });
+        }
+        if (btn.dataset.prefill) {
+          const subjectInput = document.getElementById('subjectInput');
+          if (subjectInput) subjectInput.value = btn.dataset.prefill;
+        }
+      });
+    });
+
+    // Toast trigger buttons
+    document.querySelectorAll('[data-toast]').forEach((btn) => {
+      btn.addEventListener('click', () => showToast(btn.dataset.toast));
+    });
+
+    // Contact form submission
+    document.getElementById('contactForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      showToast('Message sent! We will get back to you shortly.');
+      e.target.reset();
+    });
+
+    // Initialize from URL hash or default first tab
+    window.addEventListener('DOMContentLoaded', () => {
+      const hashSlug = window.location.hash.replace('#', '');
+      const initialTab = document.getElementById(`tab-${hashSlug}`) || tabs[0];
+      activateTab(initialTab, { updateHash: false });
+    });
+
+    window.addEventListener('resize', () => {
+      const currentTab = tabs.find((t) => t.getAttribute('aria-selected') === 'true');
+      updateIndicator(currentTab);
+    });
+  </script>
+</body>
+</html>

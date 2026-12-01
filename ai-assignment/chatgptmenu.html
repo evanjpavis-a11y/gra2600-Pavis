@@ -1,0 +1,144 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Four Tab Menu</title>
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f3f5f9;
+  color: #20283a;
+}
+
+.navbar {
+  background: #18243a;
+  padding: 18px 8%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: white;
+}
+
+.logo {
+  font-size: 23px;
+  font-weight: bold;
+}
+
+.tabs {
+  display: flex;
+  gap: 10px;
+}
+
+.tab {
+  border: none;
+  padding: 12px 20px;
+  background: transparent;
+  color: #cbd5e1;
+  font-size: 15px;
+  cursor: pointer;
+  border-radius: 7px;
+  transition: .2s;
+}
+
+.tab:hover, .tab.active {
+  background: #3b82f6;
+  color: white;
+}
+
+.content {
+  max-width: 950px;
+  margin: 65px auto;
+  padding: 45px;
+  background: white;
+  border-radius: 14px;
+  box-shadow: 0 8px 30px #0000000c;
+  min-height: 300px;
+}
+
+.content h1 {
+  font-size: 32px;
+  margin-top: 0;
+}
+
+.content p {
+  color: #64748b;
+  line-height: 1.8;
+}
+
+.panel { display: none; }
+.panel.active { display: block; }
+
+.cta {
+  display: inline-block;
+  margin-top: 15px;
+  padding: 12px 22px;
+  background: #3b82f6;
+  color: white;
+  text-decoration: none;
+  border-radius: 7px;
+}
+
+@media(max-width:600px) {
+  .navbar { flex-direction: column; gap: 15px; }
+  .tabs { width: 100%; justify-content: center; gap: 2px; }
+  .tab { padding: 10px; font-size: 13px; }
+  .content { margin: 25px 12px; padding: 25px; }
+}
+</style>
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="logo">My Website</div>
+  <div class="tabs">
+    <button class="tab active" onclick="showTab('home',this)">Home</button>
+    <button class="tab" onclick="showTab('about',this)">About</button>
+    <button class="tab" onclick="showTab('services',this)">Services</button>
+    <button class="tab" onclick="showTab('contact',this)">Contact</button>
+  </div>
+</nav>
+
+<main class="content">
+  <section id="home" class="panel active">
+    <h1>Welcome Home</h1>
+    <p>Welcome to our website! Explore our pages using the four navigation tabs above.</p>
+    <a href="#" class="cta">Get Started</a>
+  </section>
+
+  <section id="about" class="panel">
+    <h1>About Us</h1>
+    <p>Learn more about who we are, what we do, and what makes us different.</p>
+  </section>
+
+  <section id="services" class="panel">
+    <h1>Our Services</h1>
+    <p>Discover the services and solutions we offer to help you achieve your goals.</p>
+  </section>
+
+  <section id="contact" class="panel">
+    <h1>Contact Us</h1>
+    <p>Have a question? We'd love to hear from you. Get in touch with our team.</p>
+    <a href="mailto:hello@example.com" class="cta">Email Us</a>
+  </section>
+</main>
+
+<script>
+function showTab(id, button) {
+  document.querySelectorAll('.panel').forEach(p =>
+    p.classList.remove('active')
+  );
+  document.querySelectorAll('.tab').forEach(t =>
+    t.classList.remove('active')
+  );
+  document.getElementById(id).classList.add('active');
+  button.classList.add('active');
+}
+</script>
+
+</body>
+</html>
