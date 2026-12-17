@@ -340,7 +340,51 @@ main {
     background-color: #ff0000; /* makes the x red */
 }
 }
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+}
 
+main {
+  flex: 1 0 auto;
+}
+
+.site-footer {
+  margin-top: auto;
+  background: rgba(12, 16, 23, 0.92);
+  color: #ffffff;
+  border-top: 2px solid #ff003c;
+  padding: 28px 24px;
+  position: relative;
+  z-index: 5;
+}
+
+.footer-content {
+  max-width: 800px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.footer-logo {
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 1.3rem;
+  font-weight: 600;
+}
+
+.footer-logo:hover {
+  color: #00ffff;
+}
+
+.footer-copy {
+  margin-top: 6px;
+  font-size: 0.85rem;
+  opacity: 0.75;
+}
 
  </style>
   <div class="container">
@@ -425,4 +469,9 @@ main {
 </div>
     </section>
 </main>
-
+<footer class="site-footer">
+  <div class="footer-content">
+    <a class="footer-logo" href="index.html">An Incorrect Synopsis of Ultrakill</a>
+    <small class="footer-copy">&copy; 2026 Evan Pavis</small>
+  </div>
+</footer>
